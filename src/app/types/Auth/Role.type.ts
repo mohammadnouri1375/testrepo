@@ -1,0 +1,1 @@
+export type RoleType = 'ADMIN' | 'BOARD_MANAGER' | 'CLUB' | 'PLAYER' | 'COACH' | 'REFEREE' | 'TECHNICAL_SUPERVISOR' | 'USER';
