@@ -1,0 +1,547 @@
+
+// [
+//   {
+//     path: '/Home',
+//     apis: [
+//       '/api/v1/dashboard/simple-dashboards',
+//       '/api/v1/dashboard/simple-dashboards/*',
+//       '/api/v1/dashboard/simple-dashboards/*',
+//       '/api/v1/dashboard/ask',
+//       '/api/v1/dashboard/ws/ask',
+//       '/api/v1/dashboard/temp-charts/*',
+//       '/api/v1/dashboard/temp-charts/*',
+//       '/api/v1/dashboard/charts/*',
+//       '/api/v1/dashboard/charts/*'
+//     ],
+//     title: 'خانه'
+//   },
+//   {
+//     path: '/auth/login',
+//     apis: ['/api/v1/Account/login', '/api/v1/Account/GetAuthenticatedUser'],
+//     title: 'ورود'
+//   },
+//   {
+//     path: '/AdminPanel/Users',
+//     apis: ['/api/v1/Account/getUsersList', '/api/v1/Account/users/*'],
+//     title: 'لیست کاربران'
+//   }
+// ];
+
+// [
+//   {
+//     path: '/users',
+//     apis: [
+//       '/api/v1/Account/getUsersList',
+//       '/api/v1/Account/GetUserInfoById',
+//       '/api/v1/Account/addUser',
+//       '/api/v1/Account/editUser',
+//       '/api/v1/Account/deleteUser',
+//       '/api/v1/Account/changeUserStatus'
+//     ]
+//   },
+//   {
+//     path: '/roles',
+//     apis: [
+//       '/api/v1/Account/getRolesList',
+//       '/api/v1/Account/getRolebyId',
+//       '/api/v1/Account/addRole',
+//       '/api/v1/Account/editRole',
+//       '/api/v1/Account/deleteRole'
+//     ]
+//   },
+//   {
+//     path: '/policy-groups',
+//     apis: [
+//       '/v1/policy-groups',
+//       '/v1/policies/users/{user_id}/policy-groups',
+//       '/v1/policies/roles/{role_name}/policy-groups'
+//     ]
+//   },
+//   {
+//     path: '/factory-access',
+//     apis: [
+//       '/v1/policies/users/{user_id}/factories',
+//       '/v1/policies/roles/{role_name}/factories',
+//       '/api/v1/equipment/factory',
+//       '/v1/policies/factory/effective-factories'
+//     ]
+//   }
+// ];
+
+
+// [
+//   {
+//     "path": "/Home",
+//     "apis": [
+//       "/api/v1/dashboard/simple-dashboards",
+//       "/api/v1/dashboard/simple-dashboards/*",
+//       "/api/v1/dashboard/simple-dashboards/*",
+//       "/api/v1/dashboard/ask",
+//       "/api/v1/dashboard/ws/ask",
+//       "/api/v1/dashboard/temp-charts/*",
+//       "/api/v1/dashboard/temp-charts/*",
+//       "/api/v1/dashboard/charts/*",
+//       "/api/v1/dashboard/charts/*"
+//     ],
+//     "title": "خانه"
+//   },
+//   {
+//     "path": "/auth/login",
+//     "apis": ["/api/v1/Account/login", "/api/v1/Account/GetAuthenticatedUser"],
+//     "title": "ورود"
+//   },
+//   {
+//     "path": "/AdminPanel/Users",
+//     "apis": ["/api/v1/Account/getUsersList", "/api/v1/Account/users/*"],
+//     "title": "لیست کاربران"
+//   },
+//   {
+//     "path": "/AdminPanel/Users/AddUser",
+//     "apis": ["/api/v1/Account/addUser", "/api/v1/Account/getRolesList"],
+//     "title": "ثبت کاربر"
+//   },
+//   {
+//     "path": "/AdminPanel/Users/EditUser/*",
+//     "apis": ["/api/v1/Account/GetUserInfoById", "/api/v1/Account/editUser"],
+//     "title": "ویرایش کاربر"
+//   },
+//   {
+//     "path": "/AdminPanel/Users/EditUserRoles/*",
+//     "apis": ["/api/v1/Account/GetUserInfoById", "/api/v1/Account/editUserRoles", "/api/v1/Account/getRolesList"],
+//     "title": "ویرایش نقش‌های کاربر"
+//   },
+//   {
+//     "path": "/AdminPanel/Users/ChangePassword/*",
+//     "apis": ["/api/v1/Account/GetUserInfoById", "/api/v1/Account/changePassword"],
+//     "title": "تغییر رمز عبور کاربر"
+//   },
+//   {
+//     "path": "/AdminPanel/Roles",
+//     "apis": ["/api/v1/Account/getRolesList", "/api/v1/Account/roles/*"],
+//     "title": "لیست نقش‌ها"
+//   },
+//   {
+//     "path": "/AdminPanel/Roles/AddRole",
+//     "apis": ["/api/v1/Account/addRole"],
+//     "title": "ثبت نقش"
+//   },
+//   {
+//     "path": "/AdminPanel/Roles/EditRole/*",
+//     "apis": ["/api/v1/Account/getRolesList", "/api/v1/Account/editRole"],
+//     "title": "ویرایش نقش"
+//   },
+//   {
+//     "path": "/BasicInfos/AssetLocs",
+//     "apis": [
+//       "/api/v1/sanehback/equipment/location",
+//       "/api/v1/sanehback/equipment/location",
+//       "/api/v1/sanehback/equipment/location/*",
+//       "/api/v1/sanehback/equipment/location/*"
+//     ],
+//     "title": "لیست مکان‌های تجهیزات"
+//   },
+//   {
+//     "path": "/BasicInfos/AssetParams",
+//     "apis": ["/api/v1/sanehback/equipment/basic_info_fields", "/api/v1/sanehback/equipment/basic_info_fields/*"],
+//     "title": "لیست پارامترهای تجهیزات"
+//   },
+//   {
+//     "path": "/BasicInfos/AssetParams/AddAssetParam",
+//     "apis": ["/api/v1/sanehback/equipment/basic_info_fields"],
+//     "title": "ثبت پارامتر تجهیزات"
+//   },
+//   {
+//     "path": "/BasicInfos/AssetParams/EditAssetParam/*",
+//     "apis": [
+//       "/api/v1/sanehback/equipment/basic_info_fields/*",
+//       "/api/v1/sanehback/equipment/basic_info_fields/*"
+//     ],
+//     "title": "ویرایش پارامتر تجهیزات"
+//   },
+//   {
+//     "path": "/BasicInfos/AssetParams/DetailAssetParam/*",
+//     "apis": ["/api/v1/sanehback/equipment/basic_info_fields/*"],
+//     "title": "جزئیات پارامتر تجهیزات"
+//   },
+//   {
+//     "path": "/BasicInfos/Assets",
+//     "apis": [
+//       "/api/v1/sanehback/equipment/assets",
+//       "/api/v1/sanehback/equipment/assets/*",
+//       "/api/v1/sanehback/equipment/asset_group"
+//     ],
+//     "title": "لیست تجهیزات"
+//   },
+//   {
+//     "path": "/BasicInfos/Assets/AddAsset",
+//     "apis": [
+//       "/api/v1/sanehback/equipment/assets",
+//       "/api/v1/sanehback/equipment/asset_group",
+//       "/api/v1/sanehback/equipment/basic_info_fields",
+//       "/api/v1/sanehback/equipment/location",
+//       "/api/v1/sanehback/equipment/factory"
+//     ],
+//     "title": "ثبت تجهیزات"
+//   },
+//   {
+//     "path": "/BasicInfos/Assets/EditAsset/*",
+//     "apis": [
+//       "/api/v1/sanehback/equipment/assets/*",
+//       "/api/v1/sanehback/equipment/assets/*",
+//       "/api/v1/sanehback/equipment/asset_group",
+//       "/api/v1/sanehback/equipment/basic_info_fields",
+//       "/api/v1/sanehback/equipment/location",
+//       "/api/v1/sanehback/equipment/factory"
+//     ],
+//     "title": "ویرایش تجهیزات"
+//   },
+//   {
+//     "path": "/BasicInfos/Assets/DetailAsset/*",
+//     "apis": ["/api/v1/sanehback/equipment/assets/*"],
+//     "title": "جزئیات تجهیزات"
+//   },
+//   {
+//     "path": "/BasicInfos/Asets/AsetsTreeView",
+//     "apis": ["/api/v1/sanehback/equipment/assets/tree"],
+//     "title": "نمایش
+
+//   },
+//   {
+//     "path": "/BasicInfos/AsetsGroup",
+//     "apis": ["/api/v1/sanehback/equipment/asset_group", "/api/v1/sanehback/equipment/asset_group/*"],
+//     "title": "لیست گروه تجهیزات"
+//   },
+//   {
+//     "path": "/BasicInfos/AssetsGroup/AddAssetGroup",
+//     "apis": ["/api/v1/sanehback/equipment/asset_group"],
+//     "title": "ثبت گروه تجهیزات"
+//   },
+//   {
+//     "path": "/BasicInfos/AssetsGroup/EditAssetGroup/*",
+//     "apis": ["/api/v1/sanehback/equipment/asset_group/*"],
+//     "title": "ویرایش گروه تجهیزات"
+//   },
+//   {
+//     "path": "/BasicInfos/Factories",
+//     "apis": ["/api/v1/sanehback/equipment/factory", "/api/v1/sanehback/equipment/factory/*"],
+//     "title": "لیست کارخانه‌ها"
+//   },
+//   {
+//     "path": "/BasicInfos/Factories/AddFactory",
+//     "apis": ["/api/v1/sanehback/equipment/factory"],
+//     "title": "ثبت کارخانه"
+//   },
+//   {
+//     "path": "/BasicInfos/Factories/EditFactory/*",
+//     "apis": ["/api/v1/sanehback/equipment/factory/*"],
+//     "title": "ویرایش کارخانه"
+//   },
+//   {
+//     "path": "/Dashboards/SuperDashboards",
+//     "apis": [
+//       "/api/v1/dashboard/super_dashboards",
+//       "/api/v1/dashboard/super_dashboards/*",
+//       "/api/v1/dashboard/super_dashboards",
+//       "/api/v1/dashboard/super_dashboards/*"
+//     ],
+//     "title": "لیست سوپر داشبوردها"
+//   },
+//   {
+//     "path": "/Dashboards/SuperDashboards/SingleDashboard/:super_dashboard_id",
+//     "apis": [
+//       "/api/v1/dashboard/super_dashboards/*",
+//       "/api/v1/dashboard/simple-dashboards/*",
+//       "/api/v1/dashboard/simple-dashboards",
+//       "/api/v1/dashboard/simple-dashboards/*"
+//     ],
+//     "title": "لیست داشبوردهای  سوپر داشبورد"
+//   },
+//   {
+//     "path": "/Dashboards/SuperDashboards/SingleDashboard/DashboardDetail/:single_dashboard_id",
+//     "apis": [
+//       "/api/v1/dashboard/simple-dashboards/*",
+//       "/api/v1/dashboard/simple-dashboards/*",
+//       "/api/v1/dashboard/ask",
+//       "/api/v1/dashboard/temp-charts/*",
+//       "/api/v1/dashboard/temp-charts/*",
+//       "/api/v1/dashboard/charts/*",
+//       "/api/v1/dashboard/charts/*"
+//     ],
+//     "title": "جزئیات داشبورد "
+//   },
+//   {
+//     "path": "/Excell",
+//     "apis": [
+//       "/api/v1/sanehback/equipment/parent_asset_group",
+//       "/api/v1/sanehback/equipment/factory",
+//       "/api/v1/sanehback/report/electricity_consumption",
+//       "/api/v1/sanehback/report/agrigated_daily_report"
+//     ],
+//     "title": "لیست همه‌ی اکسل‌ها"
+//   },
+//   {
+//     "path": "/Excell/ElectricityConsumption/list/:parent_asset_group_id",
+//     "apis": ["/api/v1/sanehback/equipment/dailyRecord"],
+//     "title": "لیست گزارشات اکسل مصرف برق"
+//   },
+//   {
+//     "path": "/Excell/ElectricityConsumption/detail/:report_id",
+//     "apis": [],
+//     "title": "جزئیات گزارش اکسل مصرف برق"
+//   },
+//   {
+//     "path": "/Excell/ElectricityConsumption/add/:parent_asset_group_id",
+//     "apis": ["/api/v1/sanehback/report/primary_data/*"],
+//     "title": "افزودن گزارش اکسل مصرف برق"
+//   },
+//   {
+//     "path": "/Excell/ElectricityConsumption/edit/:parent_asset_group_id/:report_id",
+//     "apis": [
+//       "/api/v1/sanehback/report/primary_data/*",
+//       "/api/v1/sanehback/report/excel_data_by_daily_record_id/*",
+//       "/api/v1/sanehback/report/update/*"
+//     ],
+//     "title": "ویرایش گزارش اکسل مصرف برق"
+//   },
+//   {
+//     "path": "/Excell/RectifierExcel/list/:parent_asset_group_id",
+//     "apis": ["/api/v1/sanehback/equipment/dailyRecord"],
+//     "title": "لیست گزارشات اکسل ریکتیفر"
+//   },
+//   {
+//     "path": "/Excell/RectifierExcel/detail/:report_id",
+//     "apis": ["/api/v1/sanehback/report/excel_data_by_daily_record_id/*"],
+//     "title": "جزئیات گزارش اکسل ریکتیفر"
+//   },
+//   {
+//     "path": "/Excell/RectifierExcel/add/:parent_asset_group_id",
+//     "apis": [
+//       "/api/v1/sanehback/report/primary_data/*",
+//       "/api/v1/sanehback/equipment/cells_destination_validation",
+//       "/api/v1/sanehback/report/create"
+//     ],
+//     "title": "افزودن گزارش اکسل ریکتیفر"
+//   },
+//   {
+//     "path": "/Excell/RectifierExcel/edit/:parent_asset_group_id/:report_id",
+//     "apis": [
+//       "/api/v1/sanehback/report/primary_data/*",
+//       "/api/v1/sanehback/report/excel_data_by_daily_record_id/*",
+//       "/api/v1/sanehback/equipment/cells_destination_validation",
+//       "/api/v1/sanehback/report/update/*"
+
+// ],
+//     "title": "ویرایش گزارش اکسل ریکتیفر"
+//   },
+//   {
+//     "path": "/Excell/FloatationExcel/list/:parent_asset_group_id",
+//     "apis": ["/api/v1/sanehback/equipment/dailyRecord"],
+//     "title": "لیست گزارشات اکسل فلوتاسیون"
+//   },
+//   {
+//     "path": "/Excell/FloatationExcel/detail/:report_id",
+//     "apis": ["/api/v1/sanehback/report/excel_data_by_daily_record_id/*"],
+//     "title": "جزئیات گزارش اکسل فلوتاسیون"
+//   },
+//   {
+//     "path": "/Excell/FloatationExcel/add/:parent_asset_group_id",
+//     "apis": [
+//       "/api/v1/sanehback/report/primary_data/*",
+//       "/api/v1/sanehback/equipment/cells_destination_validation",
+//       "/api/v1/sanehback/report/create"
+//     ],
+//     "title": "افزودن گزارش اکسل فلوتاسیون"
+//   },
+//   {
+//     "path": "/Excell/FloatationExcel/edit/:parent_asset_group_id/:report_id",
+//     "apis": [
+//       "/api/v1/sanehback/report/primary_data/*",
+//       "/api/v1/sanehback/report/excel_data_by_daily_record_id/*",
+//       "/api/v1/sanehback/equipment/cells_destination_validation",
+//       "/api/v1/sanehback/report/update/*"
+//     ],
+//     "title": "ویرایش گزارش اکسل فلوتاسیون"
+//   },
+//   {
+//     "path": "/Excell/ElectrolysisExcel/list/:parent_asset_group_id",
+//     "apis": ["/api/v1/sanehback/equipment/dailyRecord"],
+//     "title": "لیست گزارشات اکسل الکترولیز"
+//   },
+//   {
+//     "path": "/Excell/ElectrolysisExcel/detail/:report_id",
+//     "apis": ["/api/v1/sanehback/report/excel_data_by_daily_record_id/*"],
+//     "title": "جزئیات گزارش اکسل الکترولیز"
+//   },
+//   {
+//     "path": "/Excell/ElectrolysisExcel/add/:parent_asset_group_id",
+//     "apis": [
+//       "/api/v1/sanehback/report/primary_data/*",
+//       "/api/v1/sanehback/equipment/cells_destination_validation",
+//       "/api/v1/sanehback/report/create"
+//     ],
+//     "title": "افزودن گزارش اکسل الکترولیز"
+//   },
+//   {
+//     "path": "/Excell/ElectrolysisExcel/edit/:parent_asset_group_id/:report_id",
+//     "apis": [
+//       "/api/v1/sanehback/report/primary_data/*",
+//       "/api/v1/sanehback/report/excel_data_by_daily_record_id/*",
+//       "/api/v1/sanehback/equipment/cells_destination_validation",
+//       "/api/v1/sanehback/report/update/*"
+//     ],
+//     "title": "ویرایش گزارش اکسل الکترولیز"
+//   },
+//   {
+//     "path": "/Excell/cakeWashingReport/list/:parent_asset_group_id",
+//     "apis": ["/api/v1/sanehback/equipment/dailyRecord"],
+//     "title": "لیست گزارشات اکسل کیک شویی"
+//   },
+//   {
+//     "path": "/Excell/cakeWashingReport/detail/:report_id",
+//     "apis": ["/api/v1/sanehback/report/excel_data_by_daily_record_id/*"],
+//     "title": "جزئیات گزارش اکسل کیک شویی"
+//   },
+//   {
+//     "path": "/Excell/cakeWashingReport/add/:parent_asset_group_id",
+//     "apis": [
+//       "/api/v1/sanehback/report/primary_data/*",
+//       "/api/v1/sanehback/equipment/cells_destination_validation",
+//       "/api/v1/sanehback/report/create"
+//     ],
+//     "title": "افزودن گزارش اکسل کیک شویی"
+//   },
+//   {
+//     "path": "/Excell/cakeWashingReportEdit/:parent_asset_group_id/:report_id",
+//     "apis": [
+//       "/api/v1/sanehback/report/primary_data/*",
+//       "/api/v1/sanehback/report/excel_data_by_daily_record_id/*",
+//       "/api/v1/sanehback/equipment/cells_destination_validation",
+//       "/api/v1/sanehback/report/update/*"
+//     ],
+//     "title": "ویرایش گزارش اکسل کیک شویی"
+//   },
+//   {
+//     "path": "/Excell/StockExcel",
+//     "apis": [],
+//     "title": "گزارش اکسل انبار"
+//   },
+//   {
+//     "path": "/AiAgent/EnginesList",
+//     "apis": [],
+//     "title": "لیست موتورهای هوش مصنوعی"
+//   },
+//   {
+//     "path": "/AiAgent/UpsertAiEngine",
+//     "apis": [],
+//     "title": "ثبت/ویرایش موتور هوش مصنوعی"
+//   },
+//   {
+//     "path": "/Developing",
+//     "apis": [],
+//     "title": "در حال توسعه"
+//   },
+//   {
+//     "path": "/BasicInfos/AssetsGroup/DetailAssetGroup/:id",
+//     "apis": ["/api/v1/sanehback/equipment/asset_group/{id}"],
+//     "title": "جزئیات گروه تجهیزات"
+//   },
+//   {
+//     "path": "/BasicInfos/Factories/DetailFacrory/:id",
+//     "apis": ["/api/v1/sanehback/equipment/factory/{factory_id}"],
+//     "title": "جزئیات کارخانه"
+//   },
+//   {
+//     "path": "/BasicInfos/RawMaterial",
+//     "apis": [
+//       "/api/v1/sanehback/equipment/rawMaterial",
+//       "/api/v1/sanehback/equipment/rawMaterial/{raw_material_id}"
+//     ],
+//     "title": "لیست مواد اولیه"
+//   },
+//   {
+//     "path": "/BasicInfos/R
+
+// awMaterial/AddRawMaterial",
+//     "apis": ["/api/v1/sanehback/warehouse/create_raw_material"],
+//     "title": "ثبت مواد اولیه"
+//   },
+//   {
+//     "path": "/BasicInfos/RawMaterial/DetailRawMaterial/:id",
+//     "apis": ["/api/v1/sanehback/equipment/rawMaterial/{raw_material_id}"],
+//     "title": "جزئیات مواد اولیه"
+//   },
+//   {
+//     "path": "/BasicInfos/MaterialsEnteringWarehouse",
+//     "apis": ["/api/v1/sanehback/warehouse/get_issue_options"],
+//     "title": "لیست مواد ورودی انبار"
+//   },
+//   {
+//     "path": "/BasicInfos/MaterialsEnteringWarehouse/AddMaterialsEnteringWarehouse",
+//     "apis": [
+//       "/api/v1/sanehback/warehouse/new_material_entry",
+//       "/api/v1/sanehback/equipment/assets",
+//       "/api/v1/sanehback/equipment/parent_asset_group"
+//     ],
+//     "title": "ثبت مواد ورودی انبار"
+//   },
+//   {
+//     "path": "/BasicInfos/MaterialsEnteringWarehouse/EditMaterialsEnteringWarehouse/:id",
+//     "apis": [
+//       "/api/v1/sanehback/equipment/materialsEnteringWarehouse/{materials_entering_warehouse_id}",
+//       "/api/v1/sanehback/equipment/materialsEnteringWarehouse/{materials_entering_warehouse_id}",
+//       "/api/v1/sanehback/equipment/assets"
+//     ],
+//     "title": "ویرایش مواد ورودی انبار"
+//   },
+//   {
+//     "path": "/BasicInfos/MaterialsEnteringWarehouse/DetailMaterialsEnteringWarehouse/:id",
+//     "apis": ["/api/v1/sanehback/equipment/materialsEnteringWarehouse/{materials_entering_warehouse_id}"],
+//     "title": "جزئیات مواد ورودی انبار"
+//   },
+//   {
+//     "path": "/Excell/WarehouseExcel/list/:parent_asset_group_id",
+//     "apis": ["/api/v1/sanehback/equipment/dailyRecord"],
+//     "title": "لیست گزارشات انبار"
+//   },
+//   {
+//     "path": "/Excell/WarehouseExcel/add/:parent_asset_group_id",
+//     "apis": [
+//       "/api/v1/sanehback/warehouse/report_initial_data",
+//       "/api/v1/sanehback/warehouse/create"
+//     ],
+//     "title": "افزودن گزارش انبار"
+//   },
+//   {
+//     "path": "/Excell/WarehouseExcel/Edit/:parent_asset_group_id/:report_id/:report_date",
+//     "apis": [
+//       "/api/v1/sanehback/warehouse/report",
+//       "/api/v1/sanehback/warehouse/update/{id}"
+//     ],
+//     "title": "ویرایش گزارش انبار"
+//   },
+//   {
+//     "path": "/Excell/WarehouseExcel/detail/:parent_asset_group_id/:report_id/:report_date",
+//     "apis": ["/api/v1/sanehback/warehouse/report"],
+//     "title": "جزئیات گزارش انبار"
+//   },
+//   {
+//     "path": "/Excell/ConcentrateExcel/list/:parent_asset_group_id",
+//     "apis": ["/api/v1/sanehback/equipment/dailyRecord"],
+//     "title": "لیست گزارشات کنسانتره"
+//   },
+//   {
+//     "path": "/Excell/ConcentrateExcel/add/:parent_asset_group_id",
+//     "apis": [],
+//     "title": "افزودن گزارش کنسانتره"
+//   },
+//   {
+//     "path": "/Excell/ConcentrateExcel/Edit/:parent_asset_group_id/:report_id",
+//     "apis": [],
+//     "title": "ویرایش گزارش کنسانتره"
+//   },
+//   {
+//     "path": "/Excell/ConcentrateExcel/detail/:report_id",
+//     "apis": [],
+//     "title": "جزئیات گزارش کنسانتره"
+//   }
+// ]
